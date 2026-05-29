@@ -10,6 +10,24 @@ conn = sqlite3.connect(
 )
 
 cursor = conn.cursor()
+conn = sqlite3.connect(
+    "career_tracker.db",
+    check_same_thread=False
+)
+
+cursor = conn.cursor()
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    name TEXT PRIMARY KEY,
+    career_goal TEXT,
+    skills TEXT,
+    certifications TEXT,
+    projects TEXT,
+    progress INTEGER
+)
+""")
+
+conn.commit()
 
 # ---------------- PAGE SETTINGS ---------------- #
 
